@@ -7,8 +7,11 @@ const line =
 if (line.trim().length === 0 || [...line].length > 200) {
   throw new Error(`Entry must be 1-200 characters, got ${[...line].length}`);
 }
-if (line.includes("\n")) {
+if (line.includes("\n") || line.includes("\r")) {
   throw new Error("Entry must be one line");
+}
+if (line !== line.trim()) {
+  throw new Error("Entry must not have leading or trailing whitespace");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "./out";
